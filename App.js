@@ -1,38 +1,35 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import Header from './src/components/Header';
+import Footer from './src/components/Footer';
+import Box from './src/components/Box';
 
 export default function App() {
   return (
     <View style={estilos.container}>
-      <View style={estilos.box}>
-        <Text style={estilos.texto}>Coisa Escrita ner</Text>
+      <Header />
+      <View style={estilos.content}>
+        <View style={estilos.contContent}>
+          <Box />
+          <Box />
+        </View>
       </View>
-      <StatusBar style="auto" />
+      <Footer />
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
   container: {
-    flex: 1,
+    flex: 2,
     backgroundColor: '#9bc7b1',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  texto: {
-    color: '#0400fa',
-    fontSize: '40px',
-    fontWeight: 'bold',
+  content: {
+    flex: 8,
+    marginTop: '30px',
   },
-  box: {
-    padding: '10px',
-    borderRadius: '10px',
-    shadowColor: '#0400fa',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.8,
-    shadowRadius: 10,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+  contContent: {
+    gap: '30px'
   }
 });
